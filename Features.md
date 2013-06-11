@@ -3,7 +3,7 @@ This page serves as TOC for the hummus module documentation.
 The hummus module provide the following features:
 
 1. [[Basic PDF Creation]] - create a PDF in a file or a stream, add pages
-2. [[Show primitive]] - draw lines, rectangles, triangles and circles on a page
+2. [[Show primitives]] - draw lines, rectangles, triangles and circles on a page
 3. [[Show text]] - place text on a page. You can also place glyphs according to their IDs if you need to.
 4. [[Show images]] - place images of JPG and TIFF types (PDF is explained below)
 5. [[Use the PDF drawing operators]] - In addition to the top level functionality, you can also use the full list of PDF operators to draw anything.
