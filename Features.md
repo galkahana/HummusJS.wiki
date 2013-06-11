@@ -13,4 +13,4 @@ The hummus module provide the following features:
 9. [[Custom streams]] - more info about reading and writing from custom streams.
 10. [[Extensibility]] - some notes about the extensibility options of the library.
 
-In addition to what's explained here, there's a bit more, and then there's more that's possible, either by exposing more of the PDFHummus C++ library, or by using the existing building block. So, if it's not there, ask me. Maybe there's a trick ;)
+In addition to what's explained here, there are more advanced features that i didn't yet have time to write about (like being able to place glyphs by ID instead of using text), and then there's more that's possible, either by exposing more of the PDFHummus C++ library, or by using the existing building block. So, if it's not there, ask me. Maybe there's a trick ;)
