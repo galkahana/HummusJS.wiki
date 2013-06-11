@@ -19,7 +19,7 @@ In addition to the high level features the module provides powerful access to th
 It is also very fast, using a unique model of one-off writing.   
 And it is absolutely free. Apache 2 is the license, so you can use it safely for both commercial and non-commercial purposes.
 
-Start with [[How to server dynamically created PDF files]].   
+Start with [[How to serve dynamically created pdf]].   
 You can read more about the various features of the module in [[Features]], leading from there to usage explanations and samples.
 
 Any suggestions for additions are welcome. Contributions are also welcome (both in JS and C++).
