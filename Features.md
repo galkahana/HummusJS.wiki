@@ -8,6 +8,7 @@ The hummus module provide the following features:
 4. [[Show images]] - place images of JPG and TIFF types (PDF is explained below)
 5. [[Use the PDF drawing operators]] - In addition to the top level functionality, you can also use the full list of PDF operators to draw anything.
 6. [[Reusable forms]] - create graphics once, display many times.
+7. [[Embedding PDF]] - merge PDF content into pages, use PDF pages as forms, copy PDF elements from another PDF...the works.
 7. [[Parsing]] - how to parse a PDF using the module.
 8. [[Modification]] - how to modify an existing PDF.
 9. [[Custom streams]] - more info about reading and writing from custom streams.
