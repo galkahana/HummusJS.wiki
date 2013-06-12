@@ -33,3 +33,5 @@ From here just use it as a regular content context with both high level methods 
 When done, call `pdfWriter.endFormXObject(xobjectForm);` to finish off the form.
 
 Placing the form in either another form context or a page context is then done by calling the context `doXObject` method, passing the create form object.
+
+Last but not least, and it's kind of important for some advanced implementations. You can get the form object id using the form `getID` method. 
