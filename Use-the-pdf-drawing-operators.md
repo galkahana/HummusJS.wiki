@@ -1,6 +1,6 @@
 Sometimes you will to display content on a page which is beyond what the existing module operations around images, text and primitives provide. No worries. You can add PDF operators to the page content directly and draw whatever you want. Just create a content context to a page, using the regular method  - `var cxt = pdfWriter.startPageContentContext(page)` - and you can make calls to it with function names fitting operators in PDF. 
 
-for the full list of PDF operators check out the PDF reference. You can grab it from my stash [here]:(https://www.box.com/s/vz6lewz3eitovlvsshgr).
+for the full list of PDF operators check out the PDF reference. You can grab it from my stash [here](https://www.box.com/s/vz6lewz3eitovlvsshgr).
 
 A useful example can be found [here](https://github.com/galkahana/HummusJS/blob/master/tests/SimpleContentPageTest.js).
 
