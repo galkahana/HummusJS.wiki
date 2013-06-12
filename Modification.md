@@ -1,0 +1,70 @@
+You can modify existing PDF files with hummus. It will use the incremental modification method of PDF files, so any signed files remain signed, with no issues (don't know why i said it, ppl think it's important, i have no idea.).
+
+Modifying an existing file can simply mean adding new pages with new content. This is the simplest thing, and can be done very easily, without PDF heavy lifting. It gets more interesting if you want to change some of the existing content, like adding comments to existing pages, or modifying the existing page graphics. in which case you'll have to take care of some low level manipulation of objects. It's not too difficult, you just need to know a little bit about PDF.
+
+This [example](https://github.com/galkahana/HummusJS/blob/master/tests/BasicModification2.js) shows how to do the first kind of simple modification - just adding a new page.
+
+This [one](https://github.com/galkahana/HummusJS/blob/master/tests/ModifyingExistingFileContent.js) modifies existing content.  `testPageSizeModification` functions shows how a certain page dimensions can be changed. `testAddingComments` shows something more cool, adding comments to existing pages. It's actually quite decent method to implement comments adding in general, and is worthwhile for regular scenarios where you want to add comments (regardless of modification).
+
+K. after all this talk, let's see the available toolset for making modifications.
+
+# Creating a writer for file modification
+
+Your first stop for modifying files is the Hummus object. Similarly to using it's `createWriter` method to create a PDFWriter for writing files, you can use its 'createWriterToModify' method to create a writer to modify an existing file. The method has the following signature:
+
+```javascript
+var writer = hummus.createWriterToModify(inFilePath,[{inOptionsObject}])
+
+OR
+
+var writer = hummus.createWriterToModify(inSourceStream,inTargetStream,[{inOptionsObject}])
+```
+
+The first form of the method call receives a file path of the file to modify, and an optional options object. The options object is the same as the one for creating a new file, but it has an additional optional entry with the key `modifiedFilePath`. Provide it in the case that you don't want the original file to be overwritten, but rather use the provided path as the target of the modified PDF.
+
+The second method users streams. The first parameter is the modified file source stream, The second parameter is the modified file target stream. It is PERFECTLY ok to point to the same target (say if they were files), because incremental changes happen in a different area of the file from the existing content. But still, you have the option to provide different source/target. The options file is the same as the one for the creation method.
+
+Once you have a PDFWriter object it behaves in the same manner as one for creation with the ability to add pages, draw primitives and whatever. However, in addition, you can make changes to the existing content. 
+
+# PDFWriter a-la modification
+
+The PDFWriter, when used for modification, has 3 more valid methods. These are:
+
+```javascript
+getModifiedFileParser()
+getModifiedInputFile()
+createPDFCopyingContextForModifiedFile()
+```
+
+If you are in the business of modifying the existing parts, what you will actually be doing is creating new objects, direct or indirect (low-level ones, the kind you can read on in [[Extensibility]]) to replace existing ones. You will probably need to read a bit of the parts of the existing file. For this, use `getModifiedFileParser`, which will provide you with a parser for the existing parts of the file. It is a regular parser, that you can read about in [[Parsing]].
+
+In addition you can use `getModifiedInputFile` to get an InputFile object that can get you the source file stream for reading and the source file path. Well...in case this is a modified file. if you used the stream input version...forget about it. 
+`InputFile` has these three interesting methods (it has also open and close methods...but don't use them):
+
+* `getFilePath` - which will return the file path
+* `getInputStream` - which will return a stream of type ByteReaderWithPosition. you can read about stream reading in [here](https://github.com/galkahana/HummusJS/wiki/Streams#bytereaderwithposition)
+* `getFileSize` - get the file size. 
+
+well, i guess it's not too interesting...but if makes sense, go for it.
+
+Now, during the modification process you will probably build new objects, and copy some existing object. For this purpose use `createPDFCopyingContextForModifiedFile()`, which will create a nifty copying context for you to use for copying objects from the original file. read about copying contexts in [here](https://github.com/galkahana/HummusJS/wiki/Embedding-pdf#advanced-pdf-embedding-with-documentcopyingcontext). Note that as oppose to regular copying, object references, unless looking at new objects, should retain their existing IDs, so when copying direct objects use `copyDirectObjectAsIs`. Go read the passage. You'll get the point.
+
+Last but not least. You will obviously create some new objects, plain low-level objects, that has the difference from the original objects. For this purpose you will use the PDFWriter Objects Context. There is explanation of this objects context in [[Extensibility]], but just think about it as an object that is your starting point for writing strings, dictionaries, streams and anything low level. You can get it using the PDFWriter `getObjectsContext` method. Using this object you can create new objects, obviously.
+
+Particularly for the purpose of modification scenarios, the Objects Context has this method:
+
+```javascript
+objCxt.startModifiedIndirectObject(inObjectID)
+```
+
+`startModifiedIndirectObject` starts the definition of an indirect object of the input object ID. This is quite similar to starting a new object with `startIndirectObject`, however it requires receiving an object ID...cause the whole point is to change an existing object, for which you should already have an ID.
+The modified object writing is finished with `endIndirectObject` as would a new object. Once there is a modified object definition, the original object is ignored.
+
+Another method of the objects Context, particular for modification scenarios is:
+
+```javascript
+objCxt.deleteObject
+```
+
+
+That's all. Now you know everything about modification.
