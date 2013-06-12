@@ -103,10 +103,6 @@ In addition to the conversion methods there are simple Javascript value getters,
 ```javascript
 toNumber()
 toString()
-    // return number for pdf numbers (real and integer) and null for non numbers
-    static v8::Handle<v8::Value> ToNumber(const v8::Arguments& args);
-    // strings (relevant for: names, literal string, hex string, real, integer, symbol, boolean)
-    static v8::Handle<v8::Value> ToString(const v8::Arguments& args);
 ```
 
 `toNumber()` will return a javascript number value for real and integer parsed objects. It will return null for anything else.
@@ -180,6 +176,3 @@ while(readStream.notEnded()
 ```
 
 the PDFReader `startReadingFromStream` receives a PDFStreamInput object as a parameter and returns a ByteReader stream that you can read from. Although it's fairly clear from the example how reading works, you can still read more about it if you are not satisfied in [[Streams]].
-
-    static v8::Handle<v8::Value> GetDictionary(const v8::Arguments& args);
-    static v8::Handle<v8::Value> GetStreamContentStart(const v8::Arguments& args);
