@@ -144,3 +144,13 @@ cpyCxt.copyDirectObjectAsIs(inSourceObject)
 ```
 This last one is unique for modification usage scenarios, as oppose to the embedding scenarios described earlier.
 `copyDirectObjectAsIs` copies a DIRECT object to the current position in the target PDF. You can get such direct objects by traversing the source document with the source document parser. This method copies the object without "deep copying" which means any attached indirect objects will not be copied as well. In addition any indirect object IDs remain with their source document pointing. This method is MAINLY good for copying in a file modification scenarios, where keeping old IDs make sense. For import/embed scenarios, you will use `copyDirectObjectWithDeepCopy`.
+
+## Examples
+
+There are some examples in the github project that can be useful if you are looking into using the copying context.    
+
+Check out [PDFCopyingContextTest](https://github.com/galkahana/HummusJS/blob/master/tests/PDFCopyingContextTest.js) for simple appending.
+
+[MergeToPDFForm](https://github.com/galkahana/HummusJS/blob/master/tests/MergeToPDFForm.js) shows how to merge a source PDF to a form object.
+
+[MergePDFPages](https://github.com/galkahana/HummusJS/blob/master/tests/MergePDFPages.js) shows merging pages options, including one with the copying context.
