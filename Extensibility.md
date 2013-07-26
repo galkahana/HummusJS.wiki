@@ -31,8 +31,8 @@ Now, if you want to first refere to an object from somewhere, and only later wri
 Basic objects are easy to write with the hummus module. The following lists the available methods for primitives:
 
 * `writeName(inName)` - accepts a string and writes it as a PDF name (with initial '/')
-* `writeLiteralString(inString)` - accepts a string and writes it as a literal string (with enclosing `(` and `)`)
-* `writeHexString(inString)` - accepts a string and writes it as a hex string (with enclosing `<` and `>`)
+* `writeLiteralString(inString/Array[bytes])` - accepts a string or an array of bytes and writes it as a literal string (with enclosing `(` and `)`). 
+* `writeHexString(inString/Array[bytes])` - accepts a string or an array of bytes and writes it as a hex string (with enclosing `<` and `>`)
 * `writeBoolean(inBoolean)` - accepts a boolean and writes it as a PDF boolean
 * `writeKeyword(inKeyword)` - accepts a keyword (a PDF command. like `endobj`) and writes it. 
 * `writeComment(inComment)` - accepts a string and writes it as a comment line
@@ -51,7 +51,7 @@ The `startDictionary()` method creates a dictionary object, and writes the dicti
 * `writeKey(inKey)` - write a key. you'll normally have pairs of things, the first being written with this method.
 * `writeNameValue(inName)` - write a name value. as oppose to using the objects context method, it will move to the next line, rather than writing a space
 * `writeRectangleValue(inLeft,inBottom,inRight,inTop)` - write an array of 4 numbers forming a rectangle. newline after it
-* `writeLiteralStringValue(inString)` - write a literal string value. newline
+* `writeLiteralStringValue(inString/Array[Bytes])` - write a literal string value. newline
 * `writeBooleanValue(inBoolean)` - write a boolean value
 * `writeObjectReferenceValue(inObjectID)` - write an object reference, pass ID. newline
 
