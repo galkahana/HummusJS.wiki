@@ -1,8 +1,10 @@
 You can modify existing PDF files with hummus. It will use the incremental modification method of PDF files, so any signed files remain signed, with no issues (don't know why i said it, ppl think it's important, i have no idea.).
 
-Modifying an existing file can simply mean adding new pages with new content. This is the simplest thing, and can be done very easily, without PDF heavy lifting. It gets more interesting if you want to change some of the existing content, like adding comments to existing pages, or modifying the existing page graphics. in which case you'll have to take care of some low level manipulation of objects. It's not too difficult, you just need to know a little bit about PDF.
+Modifying an existing file can simply mean adding new pages with new content. This is the simplest thing, and can be done very easily, without PDF heavy lifting. It is also relatively simple to add new content to existing pages like text, and graphics. It gets more interesting if you want to change some of the existing content, like adding comments to existing pages, or modifying some advanced existing page graphics. in which case you'll sometimes have to take care of some low level manipulation of objects. It's not too difficult, you just need to know a little bit about PDF.
 
 This [example](https://github.com/galkahana/HummusJS/blob/master/tests/BasicModification2.js) shows how to do the first kind of simple modification - just adding a new page.
+
+This [example](https://github.com/galkahana/HummusJS/blob/master/tests/ModifyExistingPageContent.js) shows how to add text content using the *PDFPageModifier* class (explained later).
 
 This [one](https://github.com/galkahana/HummusJS/blob/master/tests/ModifyingExistingFileContent.js) modifies existing content.  `testPageSizeModification` functions shows how a certain page dimensions can be changed. `testAddingComments` shows something more cool, adding comments to existing pages. It's actually quite decent method to implement comments adding in general, and is worthwhile for regular scenarios where you want to add comments (regardless of modification).
 
@@ -22,7 +24,7 @@ var writer = hummus.createWriterToModify(inSourceStream,inTargetStream,[{inOptio
 
 The first form of the method call receives a file path of the file to modify, and an optional options object. The options object is the same as the one for creating a new file, but it has an additional optional entry with the key `modifiedFilePath`. Provide it in the case that you don't want the original file to be overwritten, but rather use the provided path as the target of the modified PDF.
 
-The second method users streams. The first parameter is the modified file source stream, The second parameter is the modified file target stream. It is PERFECTLY ok to point to the same target (say if they were files), because incremental changes happen in a different area of the file from the existing content. But still, you have the option to provide different source/target. The options file is the same as the one for the creation method.
+The second method uses streams. The first parameter is the modified file source stream, The second parameter is the modified file target stream. It is PERFECTLY ok to point to the same target (say if they were files), because incremental changes happen in a different area of the file from the existing content. But still, you have the option to provide different source/target. The options file is the same as the one for the creation method.
 
 Once you have a PDFWriter object it behaves in the same manner as one for creation with the ability to add pages, draw primitives and whatever. However, in addition, you can make changes to the existing content. 
 
@@ -36,7 +38,7 @@ getModifiedInputFile()
 createPDFCopyingContextForModifiedFile()
 ```
 
-If you are in the business of modifying the existing parts, what you will actually be doing is creating new objects, direct or indirect (low-level ones, the kind you can read on in [[Extensibility]]) to replace existing ones. You will probably need to read a bit of the parts of the existing file. For this, use `getModifiedFileParser`, which will provide you with a parser for the existing parts of the file. It is a regular parser, that you can read about in [[Parsing]].
+If you are in the business of modifying the existing parts, what you will actually be doing is creating new objects, direct or indirect (low-level ones, the kind you can read on in [[Extensibility]]) to replace existing ones. You will probably need to read a bit of the parts of the existing file. For this, use `getModifiedFileParser`, which will provide you with a parser for the existing parts of the file. It is a regular parser, that you can read about in [[Parsing]]. Note that specifically for adding more content on top of an existing page there's a simple method to do that using the PDFPageModifier class, explained below. It provides a regular page content context, as one creates for a new page, for the user to add new graphics on top of the existing page graphics.
 
 In addition you can use `getModifiedInputFile` to get an InputFile object that can get you the source file stream for reading and the source file path. Well...in case this is a modified file. if you used the stream input version...forget about it. 
 `InputFile` has these three interesting methods (it has also open and close methods...but don't use them):
@@ -66,5 +68,17 @@ Another method of the objects Context, particular for modification scenarios is:
 objCxt.deleteObject
 ```
 
+# Adding content to existing pages
+
+More than most times you will use the modification module in order to add content to existing pages. Tasks like form filling, or adding barcodes to pages. For this the Hummus module provides the `PDFPageModifier` class. The class constructor receives a `PDFWriter` targeted for modification and a page index.
+Once created you can use it to create a page content context, like one that's being create for a new page with `pdfWriter.startPageContentContext(page)`, issuing text drawing commands, adding images etc.
+
+It's interface is as follows:
+* `startContext` - will start a new context, similar to calling `pdfWriter.startPageContentContext(page)` on a new page. (note that it returns the `PDFPageModifier` instance, and not the context).
+* `getContext` - Once a context was started, call this to get the content context for the page.
+* `endContext` - call this method to finalize the context, when done issuing drawing commands. Note that you can call this method and call `startContext` later again to create a new context for the same page. This allows you to stop writing for a page in order to add graphics outside of the graphic context, similar to the usage logic of `pdfWriter.pausePageContentContext(cxt)`
+* `writePage` - when done writing commands call this method to write the modified page. After this point you should no longer use the `PDFPageModifier` instance as the page was finalized.
+
+see [here](https://github.com/galkahana/HummusJS/blob/master/tests/ModifyExistingPageContent.js) a usage example.
 
 That's all. Now you know everything about modification.
