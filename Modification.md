@@ -24,7 +24,7 @@ var writer = hummus.createWriterToModify(inSourceStream,inTargetStream,[{inOptio
 
 The first form of the method call receives a file path of the file to modify, and an optional options object. The options object is the same as the one for creating a new file, but it has an additional optional entry with the key `modifiedFilePath`. Provide it in the case that you don't want the original file to be overwritten, but rather use the provided path as the target of the modified PDF.
 
-The second method uses streams. The first parameter is the modified file source stream, The second parameter is the modified file target stream. It is PERFECTLY ok to point to the same target (say if they were files), because incremental changes happen in a different area of the file from the existing content. But still, you have the option to provide different source/target. The options file is the same as the one for the creation method.
+The second method uses streams. The first parameter is the modified file source stream, The second parameter is the modified file target stream. The source is copied to the target and then any additional changes are appended. The options object is the same as the one for the creation method.
 
 Once you have a PDFWriter object it behaves in the same manner as one for creation with the ability to add pages, draw primitives and whatever. However, in addition, you can make changes to the existing content. 
 
