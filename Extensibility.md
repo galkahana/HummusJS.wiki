@@ -92,7 +92,7 @@ Passing annotation ID to this method will make sure that this annotation is atta
 
 In modification scenarios, you will be modifying existing objects, and adding new ones, and you can easily update references to newly created objects this way.
 
-Currently there are NO other methods to reference new object in the Hummus module. HOWEVER, the PDFHummus library has lot's of other methods to tie new objects to things like the catalog, written forms, pages etc. I need to expose them, and will do so per my next spare time, or requests. So i you want to tie a new object to something and can't seem to find a way to do it, ask me.
+Currently there are NO other methods to reference new object in the Hummus module. HOWEVER, the PDFHummus library has lot's of other methods to tie new objects to things like the catalog, written forms, pages etc. I need to expose them, and will do so per my next spare time, or requests. So if you want to tie a new object to something and can't seem to find a way to do it, ask me.
 
 
 # Example
