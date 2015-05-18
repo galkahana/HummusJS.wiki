@@ -31,7 +31,7 @@ The first 4 parameters provide for left,bottom coordinate and the width and heig
 
 * `type` - either `stroke` or `fill`, for either drawing the rectangle, or filling it
 * `colorspace` - `rgb`, `cmyk` or `gray`, for either colorspace. default is rgb.
-* `color` - a number of the form 0xXXXXX, where each pair defines a color component. The number of components is dependent on the colorspace chosen. For example, for RGB you'll have something like 0xFF45DE, which would mean 255 for Red, 69 for Green, and 222 for Blue.
+* `color` - a number of the form 0xXXXXX, where each pair defines a color component. A Pair is a number between 0..255 encoded in hexadecimal numbers (meaning 00..FF). The number of components is dependent on the colorspace chosen. For example, for RGB you'll have something like 0xFF45DE, which would mean 255 for Red, 69 for Green, and 222 for Blue.
 * `width` - if you chose `stroke` for `type`, then this would provide the width of the line
 
 # Squares
