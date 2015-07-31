@@ -24,7 +24,7 @@ To see an example implementation see what i did for the response stream [here](h
 
 You can use read streams in various functionalities around the module, mainly when importing PDF, JPG or TIFF images. Now...unfortunately these usages require that:
 1. They get random access
-2. They have the full stream available once you call the relevant hummus method
+2. They have the full stream available once you call the relevant hummus method. sync usage that is.
 
 So simple getting of images from a request object won't do, probably.
 
@@ -35,3 +35,23 @@ Still, if you want to use this, just pass an object that has the following funct
 * `setPositionFromEnd(inPosition)`, set the read cursor position to the input position, from the end of the stream
 * `skip(inAmount)`, skip inAmount number of bytes.
 * `getCurrentPosition()`, get the current read position in the stream.
+
+
+# Available streams
+
+Hummus has ready implementations of the custom streams interface. There are objects that are constructed per the specific scenario and can be passed as streams:
+
+- `hummus.PDFStreamForResponse` - a write stream that can write to an http response object. Its constructor accepts a response object and later pdf writing actions are done directly on the stream. Note that you should set up the headers yourself and call `end` on the response object. Like this:
+
+````javascript
+    res.writeHead(200, {'Content-Type': 'application/pdf'});
+    
+    var pdfWriter = hummus.createWriter(new hummus.PDFStreamForResponse(res));
+    /** use pdfwriter to write pdf content **/
+
+    res.end();
+````
+
+- `hummus.PDFRStreamForFile` - a read stream for a file. Its constructor receives a file path, and once create can be passed as a read stream.
+
+- `hummus.PDFWStreamForFile` - a write stream for a file. Its constructor receives a file path, and once create can be passed as a write stream.
