@@ -2,6 +2,8 @@ Hello and welcome to the Hummus Wiki.
 Hummus is a NodeJS module for Creating, Parsing and Modifying PDF files and streams.  Install by simply going "npm install hummus".
 Hummus is built on top of the [PDFHummus](https://github.com/galkahana/PDF-Writer) library, a powerful, fast and free XPlatform C++ PDF library.    
 
+For sort of reference go to [[Features]].
+
 The module has the following set of features:
 
 1. Create new PDF files, Modify existing ones
