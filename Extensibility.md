@@ -114,14 +114,16 @@ The event `params` object has one element - `catalogDictionaryContext` - this is
 Called when writing page resources dictionary. Just before its ended. Can be used to extend the types of resources that are being written. But you might want to check the regular usage of `ResourcesDictionary`. Might prove simpler.
 
 The event `params` object has these two elements:
+
 1. `resources` - the `ResourcesDictionary` object. Not much use. If i'll ever add reading methods from PDFWriter you can see which resources types where written already. 
 2. `pageResourcesDictionaryContext` - the page resources dictionary context. With this you can add new resources categories by adding more keys/objects
 
-## `OnResourcesWrite`
+## `OnResourceWrite`
 
 Called when writing a particular page resource dictionary (xobject forms, patterns etc.). Let's you add more references on top of what the library handles by itself.
 
 The event `params` object has these two elements:
+
 1. `resourceDictionaryName` - The resource category name, for the category being written. 
 2. `resourceDictionary` - the resource dictionary context for this category. With this you can add new resources by adding more keys/objects.
 
