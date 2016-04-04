@@ -2,7 +2,7 @@ Most of the exentsibility options around hummus revolve around being able to cre
 Sure hummus does decent work with images, text, drawng primitives etc. but there's more to PDF. like annotations, comments, links, u3ds, etc.   
 Unfortunately, I didn't implement all (contribs are welcome :)), fortunately, you can build these elements using the basic PDF building blocks yourself. 
 
-The hummus module provide simple methods to create PDF objects such as dictionaries, strings, numbers, streams (encoded or not), arrays etc. Using these methods you should be able to implement any type of objects. Hummus also lets you hook these objects to the existing structures in the PDF. Note that currently i'm only exposing the ability to extend the annotations types for pages, however the PDFHummus library, that hummus uses as back-end, allows for much more "hooks" into the PDF structures, such as writing to the catalog object, to form/page dictionaries etc. So, If you want me to add hooks to existing structures, it's probably already done in PDFHummus, so i just have to expose it via the module - let me know and i will. 
+The hummus module provide simple methods to create PDF objects such as dictionaries, strings, numbers, streams (encoded or not), arrays etc. Using these methods you should be able to implement any type of objects. Hummus also lets you hook these objects to the existing structures in the PDF. You can do this in two ways - if you are looking to add annotations, you can create them and link them to pages. Or you can listen on page and catalog writes and add object references (or direct objects) there. These are normally the main areas where you will want to extend. However, The PDFHummus library, that hummus uses as back-end, allows for many more "hooks" into the PDF structures. So, If you want me to add hooks to existing structures, it's probably already done in PDFHummus, so i just have to expose it via the module - let me know and i will. 
 
 Note that for modification scenarios (explained in [[Modification]]) you can modify existing objects, so no problem hooking to whatever you want.
 
@@ -79,9 +79,55 @@ Now. 99% of the use cases would require that you write your own keys into the st
 If you are NOT happy with how hummus writes things, and you want to write directly to the stream, you can do that. Use the objects context `startFreeContext` like this - `var writeStream = objCxt.startFreeContext()`. It will return a `ByteWriterWithPosition` stream object that you can use (read about streams in [[Streams]]). It has the same `write(inBytesArray)` method as `ByteWriter`, and also another method - `getCurrentPosition()` that returns the current byte position. Good luck :).
 To finish a free writing context, call `objCxt.endFreeContext()`, to set control back to hummus.
 
+#listening on events
+The pdfWriter object has a member that is a plain NodeJS `EventsEmitter`. You can access it through `pdfWriter.getEvents()` method.
+
+This object can now be used with `on` and `once` to setup handlers for events that `pdfWriter` emits. For example, you can listen on page writes with: 
+
+`pdfWriter.getEvents().on('OnPageWrite',function(params){...})`
+
+This event will be triggered near the end of the page write giving you the chance to add keys to the page dictionary (whatever pdfWriter does not handle. for example, in embedding scenarios the annotations are not handled).
+
+All event handlers accept a single `params` object. This Object contain event particular objects that you can use for the sake of writing. Quite obvioulsy, the more global `objectsContext` and `documentContext` are available at all times via the `pdfWriter` object (i'm saying this cause you'll normally want to use the objects context to write objects).
+
+The following provides a list of the available events and what their `params` contain.
+
+## `OnPageWrite`
+
+Called just before a page object dictionary is finished writing (after hummus wrote whatever it writes). This will be triggered in plain page writing cases, and also in PDF page embedding cases.
+
+The params dict contains two members:
+
+1. `page` - the `PDFPage` object. Use it for reading elements. not that changing properties on it won't help as all elements are already written.
+2. `pageDictionaryContext` - the page dictionary context. With this one you can now add keys and elements to the page. That's why you are here for.
+
+
+## `OnCatalogWrite`
+
+Called just before the PDF writing is ended, as the Catalog object is written. You can use this event to add global elements such as an AcroForm or Intent elements, or PDF/VT elements or whatnot. Note that since this event is happening in the end of the page writing (triggered by `pdfWriter.end()` call) then any indirect objects that you want to refer from the catalog (like your precious AcroForm) should have already been written in advance.
+
+The event `params` object has one element - `catalogDictionaryContext` - this is the dictionary context that you can use to add keys/elements to the catalog
+
+
+## `OnResourcesWrite`
+
+Called when writing page resources dictionary. Just before its ended. Can be used to extend the types of resources that are being written. But you might want to check the regular usage of `ResourcesDictionary`. Might prove simpler.
+
+The event `params` object has these two elements:
+1. `resources` - the `ResourcesDictionary` object. Not much use. If i'll ever add reading methods from PDFWriter you can see which resources types where written already. 
+2. `pageResourcesDictionaryContext` - the page resources dictionary context. With this you can add new resources categories by adding more keys/objects
+
+## `OnResourcesWrite`
+
+Called when writing a particular page resource dictionary (xobject forms, patterns etc.). Let's you add more references on top of what the library handles by itself.
+
+The event `params` object has these two elements:
+1. `resourceDictionaryName` - The resource category name, for the category being written. 
+2. `resourceDictionary` - the resource dictionary context for this category. With this you can add new resources by adding more keys/objects.
+
 # So I wrote this object, what can I do with it?
 
-K. You would normally write an object and then want to tie it to one of the object that the library manges, like pages, the PDF catalog etc. 
+K. You would normally write an object and then want to tie it to one of the object that the library manages, like pages, the PDF catalog etc. 
 For example, you can create an annotation object and then attach it to a page, by calling the PDFWriter like this:
 
 ```javascript
@@ -92,11 +138,11 @@ Passing annotation ID to this method will make sure that this annotation is atta
 
 In modification scenarios, you will be modifying existing objects, and adding new ones, and you can easily update references to newly created objects this way.
 
-Currently there are NO other methods to reference new object in the Hummus module. HOWEVER, the PDFHummus library has lot's of other methods to tie new objects to things like the catalog, written forms, pages etc. I need to expose them, and will do so per my next spare time, or requests. So if you want to tie a new object to something and can't seem to find a way to do it, ask me.
-
+You can also listen to the PDFWriter events to tie objects to the pages and catalogs (and there's more options if i add more handlers for the PDFWriter C++ library events. but most of what you will need is the existing events).
 
 # Example
 
 The [modifying existing file](https://github.com/galkahana/HummusJS/blob/master/tests/ModifyingExistingFileContent.js) sample script shows how to modify an existing content. In it, in `testAddingComments` there's a neat example showing how to add comments to existing pages. You can use the same method, with `registerAnnotationReferenceForNextPageWrite` to add comments for newly created pages as well. It shows how to use the objects context to implement comments.
 
+You can check also this one [here](https://github.com/galkahana/HummusJSSamples/blob/master/appendWithComments.js) to see how to use the `OnPageWrite` event to extend the embedding capability to include the page annotations.
 Good luck :)
