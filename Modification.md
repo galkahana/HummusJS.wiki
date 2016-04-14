@@ -6,7 +6,7 @@ This [example](https://github.com/galkahana/HummusJS/blob/master/tests/BasicModi
 
 This [example](https://github.com/galkahana/HummusJS/blob/master/tests/ModifyExistingPageContent.js) shows how to add text content to an existing page using the *PDFPageModifier* class (explained later).
 
-This [one](https://github.com/galkahana/HummusJS/blob/master/tests/ModifyingExistingFileContent.js) modifies existing content.  `testPageSizeModification` functions shows how a certain page dimensions can be changed. `testAddingComments` shows something more cool, adding comments to existing pages. It's actually quite decent method to implement comments adding in general, and is worthwhile for regular scenarios where you want to add comments (regardless of modification).
+This [one](https://github.com/galkahana/HummusJS/blob/master/tests/ModifyingExistingFileContent.js) modifies existing content.  `page size modification` test shows how a certain page dimensions can be changed. `adding comments` test shows something more cool, adding comments to existing pages. It's actually quite decent method to implement comments adding in general, and is worthwhile for regular scenarios where you want to add comments (regardless of modification).
 
 K. after all this talk, let's see the available toolset for making modifications.
 
