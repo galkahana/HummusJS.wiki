@@ -2,7 +2,6 @@ So, let's see how to use Hummus to build a PDF, and write it directly to the str
 The example shows basics of using Hummus, creating a PDF stream, adding a page to it, and some text.  
 
 The full code listing is in [here](https://github.com/galkahana/HummusJS/blob/master/samples/PDFServer.js).  
-To view the application running go to here - [http://afternoon-stream-6565.herokuapp.com/?id=Test](http://afternoon-stream-6565.herokuapp.com/?id=Test) - you can change the 'id' parameter to control the test in the result PDF.
 
 We'll start by creating a new script file, name it PDFServer.js.    
 use npm install to get express and hummus:    
