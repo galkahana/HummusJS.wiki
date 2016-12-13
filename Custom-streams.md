@@ -52,6 +52,8 @@ Hummus has ready implementations of the custom streams interface. There are obje
     res.end();
 ````
 
+** IMPORTANT! ** since the impelemntation of `hummus.PDFStreamForResponse` uses the basic `Stream.writable` methods, you can actually use it with ANY `writable`, not just the response stream.
+
 - `hummus.PDFRStreamForFile` - a read stream for a file. Its constructor receives a file path, and once create can be passed as a read stream.
 
 - `hummus.PDFWStreamForFile` - a write stream for a file. Its constructor receives a file path, and once create can be passed as a write stream.
