@@ -10,7 +10,7 @@ K. let's get to being familiar with the hummus module basic building blocks buil
 
 # The Objects Context
 
-The main guy for writing the basic PDF elements is the *Objects Context*. You can get the current written document *Objects Context* via the PDFWriter object with `var objCxt = pdfWriter.getObjectsContext()`
+The main guy for writing the basic PDF elements is the *Objects Contextstart*. You can get the current written document *Objects Context* via the PDFWriter object with `var objCxt = pdfWriter.getObjectsContext()`
 
 # basic objects creation with Objects Context
 
@@ -56,6 +56,8 @@ The `startDictionary()` method creates a dictionary object, and writes the dicti
 * `writeObjectReferenceValue(inObjectID)` - write an object reference, pass ID. newline
 
 You are very welcome to write dictionary objects not just with the Dictionary Context, but also with the Object Context. It's as valid. It's OK to also nest dictionaries.
+
+End a dictionary with `objCxt.endDictionary(dict)`
 
 # Writing arrays
 
