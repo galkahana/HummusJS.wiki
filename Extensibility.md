@@ -24,7 +24,7 @@ allocateNewObjectID()
 
 `startNewIndirectObject` starts a new indirect object writing. Those objects have IDs, and can be referred from other objects. You can call the method with no arguments, and it will create a new object and return the object ID to you, so you can use it later for reference. Then write the object content and end the writing with `endIndirectObject`. Simple.
 
-Now, if you want to first refere to an object from somewhere, and only later write the actual object, call the Objects Context method `allocateNewObjectID`. This one will allocate an object ID and return it to you. Make sure to write the actual object sometime. In this case you would pass the ID as a single argument to `startIndirectObject`.
+Now, if you want to first refer to an object from somewhere, and only later write the actual object, call the Objects Context method `allocateNewObjectID`. This one will allocate an object ID and return it to you. Make sure to write the actual object sometime. In this case you would pass the ID as a single argument to `startNewIndirectObject`.
 
 ## Primitives 
 
