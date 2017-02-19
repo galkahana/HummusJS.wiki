@@ -70,7 +70,19 @@ objCxt.deleteObject
 
 # Adding content to existing pages
 
-More than most times you will use the modification module in order to add content to existing pages. Tasks like form filling, or adding barcodes to pages. For this the Hummus module provides the `PDFPageModifier` class. The class constructor receives a `PDFWriter` targeted for modification and a page index.
+More than most times you will use the modification module in order to add content to existing pages. Tasks like form filling, or adding barcodes to pages. For this the Hummus module provides the `PDFPageModifier` class. The class constructor receives a `PDFWriter` targeted for modification, a page index and an optional flag Boolean flag:
+
+````javascript
+// default constructor method, graphics added reuses global graphic state setup
+var pageModifier = new hummus.PDFPageModifier(pdfWriter,0);
+
+// add 'true' so that the content that you introduce is independent of existing graphic state
+var pageModifier = new hummus.PDFPageModifier(pdfWriter,0,true);
+````
+
+If you pass `true` as the last parameter to the constructor it will make sure that any graphics that you add will not be
+affected by the graphic state of the existing content. This is very useful, for example, if the content is placed in an unnatural orientation.
+
 Once created you can use it to create a page content context, like one that's being create for a new page with `pdfWriter.startPageContentContext(page)`, issuing text drawing commands, adding images etc.
 
 It's interface is as follows:
