@@ -49,7 +49,9 @@ getArtBox()
 
 each method returns an array of 4 numbers, providing the box left,bottom,right, top.
 
-In addition to getting the box, you can get the page dictionary object with `getDictionary`. Dictionary objects are explained below.
+In addition to getting the boxes, you can get the page dictionary object with `getDictionary`. Dictionary objects are explained below.
+
+Page rotation can be retrieved with `getRotate`. Values will normally be 0,90,180,270 or null.
 
 # Low level objects
 
