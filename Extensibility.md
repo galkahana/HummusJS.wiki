@@ -81,7 +81,8 @@ Now. 99% of the use cases would require that you write your own keys into the st
 If you are NOT happy with how hummus writes things, and you want to write directly to the stream, you can do that. Use the objects context `startFreeContext` like this - `var writeStream = objCxt.startFreeContext()`. It will return a `ByteWriterWithPosition` stream object that you can use (read about streams in [[Streams]]). It has the same `write(inBytesArray)` method as `ByteWriter`, and also another method - `getCurrentPosition()` that returns the current byte position. Good luck :).
 To finish a free writing context, call `objCxt.endFreeContext()`, to set control back to hummus.
 
-#listening on events
+# listening on events
+
 The pdfWriter object has a member that is a plain NodeJS `EventsEmitter`. You can access it through `pdfWriter.getEvents()` method.
 
 This object can now be used with `on` and `once` to setup handlers for events that `pdfWriter` emits. For example, you can listen on page writes with: 
