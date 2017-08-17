@@ -14,12 +14,13 @@ The module has the following set of features:
     2. Read form values. see [here](http://pdfhummus.com/post/154893591116/parsing-pdf-digital-form-values). 
     3. Read all text from a PDF file. see [here](http://pdfhummus.com/post/156548561656/extracting-text-from-pdf-files).
     4. Access the lower level PDF constructs, to allow you to read anything inside the PDF file.
-8. You can write to either file or stream. Particularly you can write directly to the response stream, saving you the need to maintain files for dynamically generated PDFs. You can implement your own custom streams
-9. You can also read JPGs, TIFFS, PDFs from custom streams implementations. natively the library supports files, but you don't have to stick just to that (unfortunately, fonts, at this point must still be files).
-10. In addition to the high level features the module provides powerful access to the low level building blocks of the PDF in both reading and writing, so essentially you can do anything PDF.
+8. When modifying a PDF you can add new pages to it with new content, or place content on top of existing page content. And much more - for example [this](http://pdfhummus.com/post/161128437261/a-good-day-to-everyone-today-we-will-discuss-a) explains how to fill PDF forms with modification.
+9. You can write to either file or stream. Particularly you can write directly to the response stream, saving you the need to maintain files for dynamically generated PDFs. You can implement your own custom streams
+10. You can also read JPGs, TIFFS, PDFs from custom streams implementations. natively the library supports files, but you don't have to stick just to that (unfortunately, fonts, at this point must still be files).
+11. In addition to the high level features the module provides powerful access to the low level building blocks of the PDF in both reading and writing, so essentially you can do anything PDF.
 
 Getting Started - [[How to serve dynamically created pdf]].   
-Reference - [[Features]].  
+Feature documentation and Reference - [[Features]].  
 
 
 Hummus is also very fast, using a unique model of one-off writing.  
