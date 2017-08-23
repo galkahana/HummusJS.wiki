@@ -19,7 +19,7 @@ You can alternatively pass a stream object, which is simply an object implementi
 
 The second, optional, object provide options for the PDF file creation. It may have the following members:
 
-* `version` - a number value stating the version of the desired PDF. default is 1.3. You can use any of the enum values defined in [Hummus version enumerator](https://github.com/galkahana/HummusJS/blob/master/src/hummus.cpp#L381)
+* `version` - a number value stating the version of the desired PDF. default is 13 (PDF 1.3). Any number between 10 and 17 works. You can use `hummus. ePDFVersion10` to `hummus.ePDFVersion13` if you prefer nice symbols.
 * `compress` - the PDF streams are normally compressed using flate compression. If you want to cancel this (maybe for debugging, or whatnot), set this member value to false.
 * `log` - if you want to use the internal PDFHummus log, normally for debugging issue, set the `log` entry to a file name. Note! when using the log the module/library is no longer thread safe. So...in general...avoid.
 
