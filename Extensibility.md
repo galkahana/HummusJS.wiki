@@ -149,5 +149,5 @@ You can also listen to the PDFWriter events to tie objects to the pages and cata
 
 The [modifying existing file](https://github.com/galkahana/HummusJS/blob/master/tests/ModifyingExistingFileContent.js) sample script shows how to modify an existing content. In it, in `testAddingComments` there's a neat example showing how to add comments to existing pages. You can use the same method, with `registerAnnotationReferenceForNextPageWrite` to add comments for newly created pages as well. It shows how to use the objects context to implement comments.
 
-You can check also this one [here](https://github.com/galkahana/HummusJSSamples/blob/master/appendWithComments.js) to see how to use the `OnPageWrite` event to extend the embedding capability to include the page annotations.
+You can check also this one [here](https://github.com/galkahana/HummusJSSamples/tree/master/appending-pages-with-comments) to see how to use the `OnPageWrite` event to extend the embedding capability to include the page annotations.
 Good luck :)
