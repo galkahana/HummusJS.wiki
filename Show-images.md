@@ -1,4 +1,6 @@
-The hummus module can place JPG and TIFF images. In addition you can also use PDF file page as if they were images. Tiff support provides some cool effects you can use with the color values of the image mapped to particular colours. try it out. There's also a method for fitting an image in a box, and a way to get the image dimensions, to create nifty frames. This passage will discuss all those options.
+The hummus module can place JPG, PNG and TIFF images. In addition you can also use PDF file page as if they were images. 
+PNG support allows for transparent images, and in that it's unique among the supported images types.  
+Tiff support provides some cool effects you can use with the color values of the image mapped to particular colours. try it out. There's also a method for fitting an image in a box, and a way to get the image dimensions, to create nifty frames. This passage will discuss all those options.
 
 There are some examples of using the module for placing images [here](https://github.com/galkahana/HummusJS/blob/master/tests/HighLevelImages.js). 
 
@@ -12,6 +14,7 @@ var cxt = pdfWriter.startPageContentContext(page);
 // simple image placement
 cxt.drawImage(10,10,'./TestMaterials/Images/soundcloud_logo.jpg')
    .drawImage(10,500,'./TestMaterials/images/tiff/cramps.tif')
+   .drawImage(200,500,'./TestMaterials/images/png/original.png')
    .drawImage(0,0,'./TestMaterials/XObjectContent.PDF');
 ```
 
@@ -121,3 +124,7 @@ BUT. The `createFormXObjectFromTIFF` allows also an optional 2nd parameter which
     * `zeroColor` : a 3 or 4 numbers array for the 0 color level. 3 for RGB, 4 for CMYK.
 
 You can see the special options around TIFF used [here](https://github.com/galkahana/HummusJS/blob/master/tests/TiffSpecialsTest.js)
+
+## PNG
+
+Well PNG has the same option for creating a reusable form XObject. `createFormXObjectFromPNG` is what you are looking for. Nothing special to say about this, but to reiterate - with PNG comes support for transparency.
