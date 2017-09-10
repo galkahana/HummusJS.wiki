@@ -4,7 +4,7 @@ Hummus is a NodeJS module for Creating, Parsing and Modifying PDF files and stre
 The module has the following set of features:
 
 1. Create new PDF files, Modify existing ones.
-2. Display JPG and TIFF images. 1 BIT tiffs and grayscale may be used as image and color maps for fancy display.
+2. Display JPG, PNG and TIFF images. 1 BIT tiffs and grayscale may be used as image and color maps for fancy display. Transparent PNG images are supported.
 3. Show text using True Type, Open Type and Type 1 fonts (that's ttf,otf, pfb/pfm, dfont, ttc).
 4. Draw primitives.
 5. Define reusable graphics using XObject Forms.
