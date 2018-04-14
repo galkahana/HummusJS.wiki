@@ -111,6 +111,7 @@ Called just before the PDF writing is ended, as the Catalog object is written. Y
 
 The event `params` object has one element - `catalogDictionaryContext` - this is the dictionary context that you can use to add keys/elements to the catalog
 
+__Important__. Catalog writing will always happen when creating a new PDF. However, when _modifying_ a PDF then unless new pages are written during modification, there will be NO catalog update as it is not required. However, you may still want a catalog write to add you own stuff. In this case use `pdfWriter.requireCatalogUpdate()`. This will let PDFWriter know that whether or not required, you want it to run the catalog write, so you can safely get a trigger of this event.
 
 ## `OnResourcesWrite`
 
