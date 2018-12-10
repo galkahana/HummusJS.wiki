@@ -72,6 +72,8 @@ This object has a single method called `getWriteStream()`, which returns a ByteW
 
 To end stream writing call the object context `endPDFStream(inStream)`, passing the stream object that you received initially from `startPDFStream()`. The ending command will take care of writing the length key, so don't worry about it.
 
+**Important** - Streams MUST always be written inside an indirect object definition. So make sure to call `startNewIndirectObject` (or when modifying, `startModifiedIndirectObject`), before starting the stream, and make sure you are clear of any object writing at the time. Also, `endPDFStream` will take care of ending the indirect object (mainly to write another object, the length), so DO NOT call `endIndirectObject` after calling `endPDFStream`. don't worry about it - the stream indirect will be ended internally.
+
 Note that the stream will be encoded in flate, and the encoders will be written to the stream dictionary. If you are not happy about it, and want your own encoding, then call `startUnfilteredPDFStream` instead of `startPDFStream`. If you want all future streams to be non-compressed, call the objects context `setCompressStream(inCompress)`, with `false`. you can later call it again with `true`, to turn compression back on.
 
 Now. 99% of the use cases would require that you write your own keys into the stream dictionary object. Easy. Start a dictionary, add keys and values to it and then call `startPDFStream` (or `startUnfilteredPDFStreams`) passing the dictionary as a parameter. Don't bother closing the dictionary - it will be taken care of - once the module writes its own require keys into the stream dictionary (length and the flate encoder).
